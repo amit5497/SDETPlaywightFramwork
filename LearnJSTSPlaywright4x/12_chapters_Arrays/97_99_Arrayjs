@@ -1,0 +1,43 @@
+// Create an array containing three numbers.
+let original = [1, 2, 3];
+
+// The spread syntax creates a shallow copy of the array.
+let copy1 = [...original];
+console.log(original); // Output: [1, 2, 3]
+console.log(copy1); // Output: [1, 2, 3]
+
+// slice() with no arguments also creates a shallow copy.
+let copy2 = original.slice();
+
+// Add different values to each copy; the original array is unchanged.
+copy2.push(92);
+copy1.push(93);
+console.log(original); // Output: [1, 2, 3]
+console.log(copy1); // Output: [1, 2, 3, 93]
+console.log(copy2); // Output: [1, 2, 3, 92]
+
+// Assignment does not copy the array; both variables refer to the same array.
+// This is a shared reference, not a deep copy.
+let deep_copy_array = original;
+
+// Mutating the shared array also changes the value seen through original.
+deep_copy_array.push(91);
+console.log(original); // Output: [1, 2, 3, 91]
+console.log(deep_copy_array); // Output: [1, 2, 3, 91]
+
+// Destructure an array into three separate variables by position.
+let [first, second, third] = [10, 20, 30];
+
+console.log(first); // Output: 10
+console.log(second); // Output: 20
+console.log(third); // Output: 30
+
+// Collect the remaining elements into rest after assigning the first two.
+let [a, b, ...rest] = [10, 20, 30, 40, 50];
+console.log(a); // Output: 10
+console.log(b); // Output: 20
+console.log(rest); // Output: [30, 40, 50]
+
+// Empty positions skip the first two elements and assign the third to thirdOnly.
+let [, , thirdOnly] = [10, 20, 30];
+console.log(thirdOnly); // Output: 30
